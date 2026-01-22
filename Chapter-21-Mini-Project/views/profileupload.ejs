@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class=" w-full h-screen bg-zinc-900 text-white p-10">
+      <h3 class="text-3xl mb-5">Upload profile picture</h3>
+      <form action="/Upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="images" class="border-1 border-borderColor rounded-sm p-2">
+        <input class="bg-blue-500 rounded-2 px-3 py-2 rounded-md font-semibold" type="submit" value="Upload File">
+      </form>      
+    </div>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <link rel="stylesheet" href="/Chapter-17-CRUD//public//Stylesheet/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-zinc-900">
+  <div class="h-100% w-100% p-5 text-white">
+
+    <a class="text-blue-500" href="/">backToHome</a>
+
+    <h1 class="text-3xl tracking-tighter mt-5">Create Users</h1>
+
+    <div class="users flex gap-3 flex-wrap">
+
+
+      <% if(users.length>0) {%>
+      
+      <% users.forEach(function(user){ %>
+        <div class="users w-72 p-4 bg-zinc-800 rounded-lg">
+
+          <div class="w-full h-52 bg-zinc-700 rounded-lg overFlow-hidden">
+            <img class="h-full w-full object-cover rounded-lg" src="<%= user.image%>" alt="">
+          </div>
+
+          <h2 class="text-xl mt-3 tracking-tighter">
+            <%= user.name %>
+          </h2>
+
+          <h3 class="text-zinc-500">
+            <%= user.email %>
+          </h3>
+
+          <div class="flex gap-3 mt-10">
+            <a class="text-zinc-200" href="/edit/<%= user._id %> " >Edit User</a>
+            <a class="text-red-500" href="/delete/<%= user._id %>">Delete User</a>
+          </div>
+
+        </div>
+      <% }) %>
+      
+      <%} else{%> 
+          <h2 class="text-zinc-500">No users yet</h2>
+        <%}%>     
+
+    </div>
+  </div>
+</body>
+</html>
